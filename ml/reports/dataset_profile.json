@@ -1,0 +1,212 @@
+{
+  "file": {
+    "name": "fake_job_postings.csv",
+    "size_bytes": 50061601,
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60"
+  },
+  "shape": {
+    "rows": 17880,
+    "columns": 18
+  },
+  "classes": {
+    "total": 17880,
+    "legitimate": 17014,
+    "fraudulent": 866,
+    "legitimate_pct": 95.16,
+    "fraudulent_pct": 4.84,
+    "matches_source_page": true
+  },
+  "columns": [
+    {
+      "column": "job_id",
+      "description": "Not described on the source page. Row identifier in the Kaggle copy.",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.0,
+      "unique_values": 17880
+    },
+    {
+      "column": "title",
+      "description": "The title of the job ad entry.",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.0,
+      "unique_values": 11231
+    },
+    {
+      "column": "location",
+      "description": "Geographical location of the job ad.",
+      "missing": 346,
+      "missing_pct": 1.94,
+      "missing_pct_legitimate": 1.92,
+      "missing_pct_fraudulent": 2.19,
+      "unique_values": 3105
+    },
+    {
+      "column": "department",
+      "description": "Corporate department (e.g. sales).",
+      "missing": 11553,
+      "missing_pct": 64.61,
+      "missing_pct_legitimate": 64.78,
+      "missing_pct_fraudulent": 61.32,
+      "unique_values": 1336
+    },
+    {
+      "column": "salary_range",
+      "description": "Indicative salary range (e.g. $50,000-$60,000)",
+      "missing": 15012,
+      "missing_pct": 83.96,
+      "missing_pct_legitimate": 84.45,
+      "missing_pct_fraudulent": 74.25,
+      "unique_values": 874
+    },
+    {
+      "column": "company_profile",
+      "description": "A brief company description.",
+      "missing": 3308,
+      "missing_pct": 18.5,
+      "missing_pct_legitimate": 15.99,
+      "missing_pct_fraudulent": 67.78,
+      "unique_values": 1709
+    },
+    {
+      "column": "description",
+      "description": "The details description of the job ad.",
+      "missing": 1,
+      "missing_pct": 0.01,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.12,
+      "unique_values": 14801
+    },
+    {
+      "column": "requirements",
+      "description": "Enlisted requirements for the job opening.",
+      "missing": 2696,
+      "missing_pct": 15.08,
+      "missing_pct_legitimate": 14.95,
+      "missing_pct_fraudulent": 17.67,
+      "unique_values": 11967
+    },
+    {
+      "column": "benefits",
+      "description": "Enlisted offered benefits by the employer.",
+      "missing": 7214,
+      "missing_pct": 40.35,
+      "missing_pct_legitimate": 40.27,
+      "missing_pct_fraudulent": 41.92,
+      "unique_values": 6206
+    },
+    {
+      "column": "telecommuting",
+      "description": "True for telecommuting positions.",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.0,
+      "unique_values": 2
+    },
+    {
+      "column": "has_company_logo",
+      "description": "True if company logo is present.",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.0,
+      "unique_values": 2
+    },
+    {
+      "column": "has_questions",
+      "description": "True if screening questions are present.",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.0,
+      "unique_values": 2
+    },
+    {
+      "column": "employment_type",
+      "description": "Full-type, Part-time, Contract, etc.",
+      "missing": 3471,
+      "missing_pct": 19.41,
+      "missing_pct_legitimate": 18.98,
+      "missing_pct_fraudulent": 27.83,
+      "unique_values": 5
+    },
+    {
+      "column": "required_experience",
+      "description": "Executive, Entry level, Intern, etc.",
+      "missing": 7050,
+      "missing_pct": 39.43,
+      "missing_pct_legitimate": 38.88,
+      "missing_pct_fraudulent": 50.23,
+      "unique_values": 7
+    },
+    {
+      "column": "required_education",
+      "description": "Doctorate, Master's Degree, Bachelor, etc.",
+      "missing": 8105,
+      "missing_pct": 45.33,
+      "missing_pct_legitimate": 44.99,
+      "missing_pct_fraudulent": 52.08,
+      "unique_values": 13
+    },
+    {
+      "column": "industry",
+      "description": "Automotive, IT, Health care, Real estate, etc.",
+      "missing": 4903,
+      "missing_pct": 27.42,
+      "missing_pct_legitimate": 27.2,
+      "missing_pct_fraudulent": 31.76,
+      "unique_values": 131
+    },
+    {
+      "column": "function",
+      "description": "Consulting, Engineering, Research, Sales etc.",
+      "missing": 6455,
+      "missing_pct": 36.1,
+      "missing_pct_legitimate": 35.96,
+      "missing_pct_fraudulent": 38.91,
+      "unique_values": 37
+    },
+    {
+      "column": "fraudulent",
+      "description": "Classification attribute.",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "missing_pct_legitimate": 0.0,
+      "missing_pct_fraudulent": 0.0,
+      "unique_values": 2
+    }
+  ],
+  "duplicates": {
+    "duplicate_rows_excluding_job_id": 281,
+    "duplicate_combined_text_rows": 1880,
+    "duplicate_combined_text_rows_fraudulent": 150,
+    "unique_combined_texts": 16000,
+    "texts_with_conflicting_labels": 0,
+    "empty_combined_text_rows": 0
+  },
+  "masked_tokens": {
+    "EMAIL": {
+      "occurrences": 1461,
+      "rows_pct_legitimate": 6.82,
+      "rows_pct_fraudulent": 20.09
+    },
+    "PHONE": {
+      "occurrences": 767,
+      "rows_pct_legitimate": 2.63,
+      "rows_pct_fraudulent": 9.12
+    },
+    "URL": {
+      "occurrences": 10849,
+      "rows_pct_legitimate": 31.47,
+      "rows_pct_fraudulent": 30.83
+    }
+  },
+  "text_length": {
+    "median_chars_legitimate": 2560,
+    "median_chars_fraudulent": 1655
+  }
+}

@@ -1,0 +1,149 @@
+# One skill per line, in lower case. Used to find skills in job listing text.
+python
+java
+javascript
+typescript
+c++
+c#
+go
+golang
+rust
+ruby
+php
+swift
+kotlin
+scala
+r
+matlab
+perl
+bash
+shell scripting
+sql
+mysql
+postgresql
+mongodb
+redis
+sqlite
+oracle
+elasticsearch
+cassandra
+dynamodb
+html
+css
+sass
+tailwind
+bootstrap
+react
+react native
+angular
+vue
+next.js
+nuxt
+svelte
+redux
+jquery
+node.js
+express
+django
+flask
+fastapi
+spring
+spring boot
+laravel
+rails
+asp.net
+.net
+graphql
+rest api
+grpc
+microservices
+aws
+azure
+gcp
+google cloud
+docker
+kubernetes
+terraform
+ansible
+jenkins
+ci/cd
+github actions
+linux
+git
+nginx
+kafka
+rabbitmq
+spark
+hadoop
+airflow
+dbt
+snowflake
+bigquery
+tableau
+power bi
+excel
+pandas
+numpy
+scikit-learn
+tensorflow
+pytorch
+keras
+machine learning
+deep learning
+nlp
+natural language processing
+computer vision
+data analysis
+data science
+data engineering
+statistics
+llm
+selenium
+cypress
+playwright
+jest
+pytest
+junit
+figma
+sketch
+adobe photoshop
+adobe illustrator
+ui design
+ux design
+wordpress
+shopify
+salesforce
+sap
+jira
+agile
+scrum
+project management
+product management
+business analysis
+seo
+sem
+digital marketing
+content writing
+copywriting
+social media
+google analytics
+accounting
+bookkeeping
+quickbooks
+customer support
+sales
+crm
+hubspot
+recruiting
+communication
+android
+ios
+flutter
+unity
+solidity
+blockchain
+cybersecurity
+penetration testing
+networking
+devops
+sre

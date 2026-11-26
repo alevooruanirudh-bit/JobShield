@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.secret_key
+node_modules/
+dist/
+*.sqlite3
+*.db
+# The raw dataset is 50 MB; restore it with scripts/download_dataset.py
+ml/data/raw/*.csv
+ml/data/processed/*
+.DS_Store

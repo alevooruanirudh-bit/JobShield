@@ -1,0 +1,27 @@
+{
+  "rule": "Fake if the model predicts fake or the overall risk is High. Otherwise Not fake.",
+  "test_rows": 3112,
+  "test_fraud": 136,
+  "could_not_be_assessed": 32,
+  "model_only": {
+    "accuracy": 0.9801,
+    "precision": 0.8491,
+    "recall": 0.6618,
+    "f1": 0.7438,
+    "tn": 2960,
+    "fp": 16,
+    "fn": 46,
+    "tp": 90
+  },
+  "final_decision": {
+    "accuracy": 0.9781,
+    "precision": 0.8036,
+    "recall": 0.6618,
+    "f1": 0.7258,
+    "tn": 2954,
+    "fp": 22,
+    "fn": 46,
+    "tp": 90
+  },
+  "note": "Uses the model and the wording rules. Employer and link checks need live websites and are not part of this score. Ads that could not be assessed count as not flagged."
+}

@@ -1,0 +1,70 @@
+{
+  "model_key": "lr_class_weight",
+  "model_name": "Logistic Regression (class weight)",
+  "calibration_method": "sigmoid",
+  "trained_at": "2026-11-09T09:25:30+00:00",
+  "dataset_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "threshold": 0.4031,
+  "train_rows": 12447,
+  "test_rows": 3112,
+  "test_metrics": {
+    "brier": 0.01642,
+    "log_loss": 0.0679,
+    "r2_probability": 0.607,
+    "balanced_accuracy": 0.828,
+    "specificity": 0.9943,
+    "f2_fraud": 0.6912,
+    "mcc": 0.7361,
+    "cohen_kappa": 0.7304,
+    "accuracy": 0.9798,
+    "precision_fraud": 0.8411,
+    "recall_fraud": 0.6618,
+    "f1_fraud": 0.7407,
+    "precision_macro": 0.9129,
+    "recall_macro": 0.828,
+    "f1_macro": 0.8651,
+    "roc_auc": 0.9596,
+    "pr_auc": 0.7909,
+    "confusion_matrix": {
+      "tn": 2959,
+      "fp": 17,
+      "fn": 46,
+      "tp": 90
+    }
+  },
+  "brier_calibrated": 0.01642,
+  "best_by_cv": "lr_class_weight",
+  "employer_combiner": {
+    "threshold": 0.3234,
+    "test_metrics": {
+      "brier": 0.01491,
+      "log_loss": 0.0601,
+      "r2_probability": 0.6432,
+      "balanced_accuracy": 0.8466,
+      "specificity": 0.9946,
+      "f2_fraud": 0.7252,
+      "mcc": 0.764,
+      "cohen_kappa": 0.7598,
+      "accuracy": 0.9817,
+      "precision_fraud": 0.8559,
+      "recall_fraud": 0.6985,
+      "f1_fraud": 0.7692,
+      "precision_macro": 0.9211,
+      "recall_macro": 0.8466,
+      "f1_macro": 0.8798,
+      "roc_auc": 0.974,
+      "pr_auc": 0.8249,
+      "confusion_matrix": {
+        "tn": 2960,
+        "fp": 16,
+        "fn": 41,
+        "tp": 95
+      }
+    },
+    "features": [
+      "text score",
+      "company logo",
+      "company profile"
+    ]
+  }
+}

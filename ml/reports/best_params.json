@@ -1,0 +1,259 @@
+{
+  "mnb_no_smote": {
+    "name": "Naive Bayes (no SMOTE)",
+    "family": "mnb",
+    "best_params": {
+      "clf__alpha": 0.01,
+      "clf__fit_prior": true,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.6732,
+    "cv_f1_std": 0.0574,
+    "refit_seconds": 2.47,
+    "search_seconds": 35.67
+  },
+  "mnb_smote": {
+    "name": "Naive Bayes (SMOTE)",
+    "family": "mnb",
+    "best_params": {
+      "clf__alpha": 0.1,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.6646,
+    "cv_f1_std": 0.0384,
+    "refit_seconds": 2.63,
+    "search_seconds": 18.21
+  },
+  "cnb": {
+    "name": "Complement Naive Bayes",
+    "family": "cnb",
+    "best_params": {
+      "clf__alpha": 0.01,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.6373,
+    "cv_f1_std": 0.0203,
+    "refit_seconds": 2.76,
+    "search_seconds": 17.76
+  },
+  "lr_class_weight": {
+    "name": "Logistic Regression (class weight)",
+    "family": "lr",
+    "best_params": {
+      "clf__C": 100,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.7466,
+    "cv_f1_std": 0.0401,
+    "refit_seconds": 2.99,
+    "search_seconds": 21.54
+  },
+  "lr_smote": {
+    "name": "Logistic Regression (SMOTE)",
+    "family": "lr",
+    "best_params": {
+      "clf__C": 100,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.7444,
+    "cv_f1_std": 0.0473,
+    "refit_seconds": 3.81,
+    "search_seconds": 23.05
+  },
+  "svm_class_weight": {
+    "name": "Linear SVM (class weight)",
+    "family": "svm",
+    "best_params": {
+      "clf__C": 1,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.7438,
+    "cv_f1_std": 0.0441,
+    "refit_seconds": 3.29,
+    "search_seconds": 24.54
+  },
+  "svm_smote": {
+    "name": "Linear SVM (SMOTE)",
+    "family": "svm",
+    "best_params": {
+      "clf__C": 1,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.7485,
+    "cv_f1_std": 0.0369,
+    "refit_seconds": 2.95,
+    "search_seconds": 29.31
+  },
+  "sgd": {
+    "name": "SGD Classifier (modified Huber)",
+    "family": "sgd",
+    "best_params": {
+      "clf__alpha": 0.0001,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.7423,
+    "cv_f1_std": 0.0528,
+    "refit_seconds": 3.33,
+    "search_seconds": 17.55
+  },
+  "rf_class_weight": {
+    "name": "Random Forest (class weight)",
+    "family": "rf",
+    "best_params": {
+      "clf__max_depth": 100,
+      "clf__min_samples_leaf": 2,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.4866,
+    "cv_f1_std": 0.0919,
+    "refit_seconds": 4.68,
+    "search_seconds": 25.66
+  },
+  "rf_smote": {
+    "name": "Random Forest (SMOTE)",
+    "family": "rf",
+    "best_params": {
+      "clf__max_depth": 100,
+      "clf__min_samples_leaf": 1,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.5598,
+    "cv_f1_std": 0.0869,
+    "refit_seconds": 12.92,
+    "search_seconds": 62.83
+  },
+  "extra_trees": {
+    "name": "Extra Trees (class weight)",
+    "family": "trees",
+    "best_params": {
+      "clf__max_depth": 100,
+      "clf__min_samples_leaf": 2,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.6033,
+    "cv_f1_std": 0.076,
+    "refit_seconds": 3.95,
+    "search_seconds": 26.95
+  },
+  "decision_tree": {
+    "name": "Decision Tree (class weight)",
+    "family": "tree",
+    "best_params": {
+      "clf__max_depth": null,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.4311,
+    "cv_f1_std": 0.0359,
+    "refit_seconds": 2.55,
+    "search_seconds": 11.37
+  },
+  "knn": {
+    "name": "k-Nearest Neighbours (cosine)",
+    "family": "knn",
+    "best_params": {
+      "clf__n_neighbors": 3,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.7213,
+    "cv_f1_std": 0.0537,
+    "refit_seconds": 0.71,
+    "search_seconds": 10.81
+  },
+  "svd_boosting": {
+    "name": "Gradient Boosting (on SVD features)",
+    "family": "boosting",
+    "best_params": {
+      "clf__learning_rate": 0.1,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.6241,
+    "cv_f1_std": 0.06,
+    "refit_seconds": 3.53,
+    "search_seconds": 26.87
+  },
+  "svd_mlp": {
+    "name": "Neural Network (MLP on SVD, SMOTE)",
+    "family": "mlp",
+    "best_params": {
+      "clf__alpha": 0.0001,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_f1": 0.6616,
+    "cv_f1_std": 0.0443,
+    "refit_seconds": 5.55,
+    "search_seconds": 35.26
+  },
+  "voting": {
+    "name": "Voting Ensemble (LR + CNB + SGD)",
+    "family": "ensemble",
+    "best_params": {
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.734,
+    "cv_f1_std": 0.0385,
+    "refit_seconds": 2.95,
+    "search_seconds": 7.91
+  },
+  "stacking": {
+    "name": "Stacking Ensemble (LR + CNB + SVM)",
+    "family": "ensemble",
+    "best_params": {
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_f1": 0.5403,
+    "cv_f1_std": 0.0174,
+    "refit_seconds": 4.88,
+    "search_seconds": 14.5
+  }
+}

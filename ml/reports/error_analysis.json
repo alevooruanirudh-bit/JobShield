@@ -1,0 +1,206 @@
+{
+  "false_positives": [
+    {
+      "job_id": "6295",
+      "title": "Data Entry",
+      "probability_fake": 0.9758,
+      "excerpt": "This is a data entry position, Working hours are flexible. you are also expected to come online through Yahoo Messenger during working hours and also for your online interview / job briefing.i will like to let you know that This is strictly an online/work from home job the working hours are flexible",
+      "top_toward_fake": [
+        "data entry",
+        "company discount",
+        "generous company",
+        "holiday generous",
+        "time holiday"
+      ],
+      "top_toward_genuine": [
+        "list",
+        "working hour",
+        "expected",
+        "hour",
+        "cover letter"
+      ]
+    },
+    {
+      "job_id": "7891",
+      "title": "Administrative Assistant",
+      "probability_fake": 0.89,
+      "excerpt": "We currently have an opening for an Administrative Assistant. This is a virtual position and you must be comfortable working from home. A computer with reliable internet and basic computer skills are a must. We are looking for someone who has great organizational skills and has the ability to pay gr",
+      "top_toward_fake": [
+        "administrative assistant",
+        "assistant",
+        "administrative",
+        "weekly pay",
+        "good phone"
+      ],
+      "top_toward_genuine": [
+        "skill good",
+        "comfortable",
+        "reliable internet",
+        "organizational",
+        "reliable"
+      ]
+    },
+    {
+      "job_id": "6009",
+      "title": "Inside Sales Rep",
+      "probability_fake": 0.8747,
+      "excerpt": "We are looking for a talented and competitive Inside Sales Representative that thrives in a quick sales cycle environment. The successful candidate will play a fundamental role in achieving our ambitious customer acquisition and revenue growth objectives. You must be comfortable making dozens of cal",
+      "top_toward_fake": [
+        "per day",
+        "dozen",
+        "rep",
+        "call",
+        "life ad"
+      ],
+      "top_toward_genuine": [
+        "experience",
+        "comfortable",
+        "sale representative",
+        "disability",
+        "close"
+      ]
+    },
+    {
+      "job_id": "6513",
+      "title": "Project Manager",
+      "probability_fake": 0.7552,
+      "excerpt": "Yes, this is a commission job in which you have to travel for but with high risk comes high reward which is why we pay our sales team so well.Here are the facts:We help homeowners out after their property has been damaged by hail storms,The insurance company pays for 90% of the bill,Average commissi",
+      "top_toward_fake": [
+        "earn",
+        "rep",
+        "per",
+        "sale professional",
+        "motivated"
+      ],
+      "top_toward_genuine": [
+        "sell",
+        "commission",
+        "rich",
+        "top",
+        "free"
+      ]
+    },
+    {
+      "job_id": "11631",
+      "title": "Finance/Office Manager",
+      "probability_fake": 0.7175,
+      "excerpt": "버즈빌에서 글로벌 역량을 지니고 있는 재무 및 오피스 매니저를 찾습니다. 잠금화면을 광고 플랫폼으로 활용해 모바일 첫 화면이란 공간을 혁명적으로 변화시키고 있는 허니스크린 서비스는 한국을 넘어 일본과 대만에서도 본격적으로 사업이 시작하게 되었습니다. 이에 따라 글로벌한 재무관리와 업무환경을 세팅하는 것이 버즈빌의 성공에 중요한 과제가 되었습니다. 이 일을 성공적으로 해 내어, 버즈빌이 한국을 넘어 해외에서도 안정적으로 운영될 수 있도록 하는 것이 재무/오피스 매니저의 역할입니다. 버즈빌은 한국에 본사를 두고 있고, 현재 30명의 직",
+      "top_toward_fake": [
+        "office manager",
+        "daily operation",
+        "job",
+        "operation",
+        "manager"
+      ],
+      "top_toward_genuine": [
+        "key responsibility",
+        "buzzvil",
+        "finance",
+        "key",
+        "manager job"
+      ]
+    }
+  ],
+  "false_negatives": [
+    {
+      "job_id": "2445",
+      "title": "Urgent Requirement For The Position Technical Lead - Rhomobile Technical Mobility Lead Developer",
+      "probability_fake": 0.0025,
+      "excerpt": "1.    Technical Lead - Rhomobile Technical Mobility Lead Developer  NOTES-  In case if Rhomobile is difficult to find, Please find people with expertise in Android development with, DOJO, CSS Location: San Francisco/ San Ramon, CADuration: 1 year Required Competencies: Should have around 6-10 yrs of",
+      "top_toward_fake": [
+        "offshore",
+        "technical",
+        "experience minimum",
+        "ext",
+        "lead team"
+      ],
+      "top_toward_genuine": [
+        "essential",
+        "mobility",
+        "experience",
+        "yr",
+        "developer"
+      ]
+    },
+    {
+      "job_id": "15931",
+      "title": "Software Development engineer",
+      "probability_fake": 0.0039,
+      "excerpt": "Position:  Software Development EngineerLocation: Groveport, OHDuration:  6+ months Contract to Hire Skills:Java J2EEAgileJSPJBDCWeb servicesOracleSOAHibernateiBatis Major Responsibilities include :Works collaboratively with technical and business team members to develop and maintain business soluti",
+      "top_toward_fake": [
+        "practice",
+        "provides technical",
+        "business team",
+        "engineer position",
+        "proven ability"
+      ],
+      "top_toward_genuine": [
+        "software",
+        "experience",
+        "oracle",
+        "database data",
+        "business"
+      ]
+    },
+    {
+      "job_id": "2893",
+      "title": "Marketing Database Decision Strategy Consultant ",
+      "probability_fake": 0.0059,
+      "excerpt": "Looking for a modeling manager who is self-starting and proactive, wants to have an impact and own end to end results of their work. This modeling manager will be responsible for managing a team that develops predictive marketing models for Small Business credit product campaigns across multiple cha",
+      "top_toward_fake": [
+        "modeling",
+        "credit",
+        "education level",
+        "approval",
+        "compliance"
+      ],
+      "top_toward_genuine": [
+        "marketing",
+        "practical",
+        "experience",
+        "small business",
+        "financial"
+      ]
+    },
+    {
+      "job_id": "15582",
+      "title": "Test Automation Engineer",
+      "probability_fake": 0.0064,
+      "excerpt": "Position:  Test Automation EngineerLocation: Groveport , OHDuration:  6+ months Contract to Hire Skills: JavaHTMLCucumberRubySeleniumElectric commanderJenkins  Responsibilities: Write test scenarios using test frameworks such as Cucumber and languages such as Java and Ruby.Produce well-written, effi",
+      "top_toward_fake": [
+        "practice",
+        "balance",
+        "engineer position",
+        "execution",
+        "test scenario"
+      ],
+      "top_toward_genuine": [
+        "department",
+        "experience",
+        "community",
+        "automation",
+        "recommend"
+      ]
+    },
+    {
+      "job_id": "5167",
+      "title": "Final Expense Agent",
+      "probability_fake": 0.007,
+      "excerpt": "         Normal  0          false  false  false    EN-US  X-NONE  X-NONE                                                                                                                                                                                                                                    ",
+      "top_toward_fake": [
+        "normal",
+        "bottom",
+        "call",
+        "home",
+        "mso"
+      ],
+      "top_toward_genuine": [
+        "family",
+        "none",
+        "right",
+        "style",
+        "parent"
+      ]
+    }
+  ]
+}

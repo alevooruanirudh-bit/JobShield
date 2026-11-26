@@ -1,0 +1,1281 @@
+{
+  "dataset": {
+    "file": "fake_job_postings.csv",
+    "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60"
+  },
+  "preprocessing": {
+    "rows_raw": 17880,
+    "rows_removed_empty_after_cleaning": 0,
+    "rows_removed_conflicting_labels": 0,
+    "rows_removed_exact_duplicates": 2321,
+    "fraud_rows_removed_exact_duplicates": 185,
+    "rows_final": 15559,
+    "fraud_final": 681,
+    "legitimate_final": 14878,
+    "fraud_pct_final": 4.38
+  },
+  "split": {
+    "train_rows": 12447,
+    "train_fraud": 545,
+    "test_rows": 3112,
+    "test_fraud": 136,
+    "shared_texts_between_train_and_test": 0
+  },
+  "majority_baseline": {
+    "accuracy": 0.9563,
+    "recall_fraud": 0.0,
+    "f1_fraud": 0.0,
+    "note": "Predicts genuine for every posting and detects no fraud."
+  },
+  "models": {
+    "mnb_no_smote": {
+      "name": "Naive Bayes (no SMOTE)",
+      "family": "mnb",
+      "best_params": {
+        "clf__alpha": 0.01,
+        "clf__fit_prior": true,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.6732,
+      "cv_f1_std": 0.0574,
+      "refit_seconds": 2.48,
+      "search_seconds": 35.67,
+      "threshold": 0.2689,
+      "oof_f1": 0.7118,
+      "oof_pr_auc": 0.7438,
+      "test_metrics": {
+        "brier": 0.01753,
+        "log_loss": 0.0741,
+        "r2_probability": 0.5806,
+        "balanced_accuracy": 0.8305,
+        "specificity": 0.9919,
+        "f2_fraud": 0.6904,
+        "mcc": 0.7164,
+        "cohen_kappa": 0.7136,
+        "accuracy": 0.9778,
+        "precision_fraud": 0.7913,
+        "recall_fraud": 0.6691,
+        "f1_fraud": 0.7251,
+        "precision_macro": 0.8881,
+        "recall_macro": 0.8305,
+        "f1_macro": 0.8568,
+        "roc_auc": 0.9497,
+        "pr_auc": 0.7698,
+        "confusion_matrix": {
+          "tn": 2952,
+          "fp": 24,
+          "fn": 45,
+          "tp": 91
+        }
+      },
+      "f1_95_interval": [
+        0.658,
+        0.7881
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6118,
+        "title_description": 0.695,
+        "description_only": 0.6773,
+        "with_company_profile": 0.7607
+      }
+    },
+    "mnb_smote": {
+      "name": "Naive Bayes (SMOTE)",
+      "family": "mnb",
+      "best_params": {
+        "clf__alpha": 0.1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.6646,
+      "cv_f1_std": 0.0384,
+      "refit_seconds": 2.57,
+      "search_seconds": 18.21,
+      "threshold": 0.2696,
+      "oof_f1": 0.6969,
+      "oof_pr_auc": 0.7189,
+      "test_metrics": {
+        "brier": 0.01794,
+        "log_loss": 0.0752,
+        "r2_probability": 0.5707,
+        "balanced_accuracy": 0.834,
+        "specificity": 0.9916,
+        "f2_fraud": 0.6959,
+        "mcc": 0.718,
+        "cohen_kappa": 0.7158,
+        "accuracy": 0.9778,
+        "precision_fraud": 0.7863,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.7273,
+        "precision_macro": 0.8858,
+        "recall_macro": 0.834,
+        "f1_macro": 0.8579,
+        "roc_auc": 0.9492,
+        "pr_auc": 0.7598,
+        "confusion_matrix": {
+          "tn": 2951,
+          "fp": 25,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.6614,
+        0.7852
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6207,
+        "title_description": 0.6716,
+        "description_only": 0.654,
+        "with_company_profile": 0.7574
+      }
+    },
+    "cnb": {
+      "name": "Complement Naive Bayes",
+      "family": "cnb",
+      "best_params": {
+        "clf__alpha": 0.01,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.6373,
+      "cv_f1_std": 0.0203,
+      "refit_seconds": 2.42,
+      "search_seconds": 17.76,
+      "threshold": 0.2708,
+      "oof_f1": 0.7118,
+      "oof_pr_auc": 0.7325,
+      "test_metrics": {
+        "brier": 0.01754,
+        "log_loss": 0.074,
+        "r2_probability": 0.5803,
+        "balanced_accuracy": 0.8305,
+        "specificity": 0.9919,
+        "f2_fraud": 0.6904,
+        "mcc": 0.7164,
+        "cohen_kappa": 0.7136,
+        "accuracy": 0.9778,
+        "precision_fraud": 0.7913,
+        "recall_fraud": 0.6691,
+        "f1_fraud": 0.7251,
+        "precision_macro": 0.8881,
+        "recall_macro": 0.8305,
+        "f1_macro": 0.8568,
+        "roc_auc": 0.9519,
+        "pr_auc": 0.7637,
+        "confusion_matrix": {
+          "tn": 2952,
+          "fp": 24,
+          "fn": 45,
+          "tp": 91
+        }
+      },
+      "f1_95_interval": [
+        0.658,
+        0.7881
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6118,
+        "title_description": 0.695,
+        "description_only": 0.6773,
+        "with_company_profile": 0.7607
+      }
+    },
+    "lr_class_weight": {
+      "name": "Logistic Regression (class weight)",
+      "family": "lr",
+      "best_params": {
+        "clf__C": 100,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.7466,
+      "cv_f1_std": 0.0401,
+      "refit_seconds": 2.93,
+      "search_seconds": 21.54,
+      "threshold": 0.3715,
+      "oof_f1": 0.7546,
+      "oof_pr_auc": 0.8034,
+      "test_metrics": {
+        "brier": 0.01643,
+        "log_loss": 0.068,
+        "r2_probability": 0.6069,
+        "balanced_accuracy": 0.835,
+        "specificity": 0.9936,
+        "f2_fraud": 0.7023,
+        "mcc": 0.7386,
+        "cohen_kappa": 0.7345,
+        "accuracy": 0.9798,
+        "precision_fraud": 0.8288,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.7449,
+        "precision_macro": 0.9071,
+        "recall_macro": 0.835,
+        "f1_macro": 0.8672,
+        "roc_auc": 0.9596,
+        "pr_auc": 0.7909,
+        "confusion_matrix": {
+          "tn": 2957,
+          "fp": 19,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.676,
+        0.8032
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6303,
+        "title_description": 0.6935,
+        "description_only": 0.7043,
+        "with_company_profile": 0.7563
+      }
+    },
+    "lr_smote": {
+      "name": "Logistic Regression (SMOTE)",
+      "family": "lr",
+      "best_params": {
+        "clf__C": 100,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.7444,
+      "cv_f1_std": 0.0473,
+      "refit_seconds": 3.25,
+      "search_seconds": 23.05,
+      "threshold": 0.3577,
+      "oof_f1": 0.7546,
+      "oof_pr_auc": 0.8062,
+      "test_metrics": {
+        "brier": 0.01642,
+        "log_loss": 0.0683,
+        "r2_probability": 0.607,
+        "balanced_accuracy": 0.8354,
+        "specificity": 0.9943,
+        "f2_fraud": 0.7044,
+        "mcc": 0.7459,
+        "cohen_kappa": 0.7409,
+        "accuracy": 0.9804,
+        "precision_fraud": 0.844,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.751,
+        "precision_macro": 0.9147,
+        "recall_macro": 0.8354,
+        "f1_macro": 0.8704,
+        "roc_auc": 0.9593,
+        "pr_auc": 0.791,
+        "confusion_matrix": {
+          "tn": 2959,
+          "fp": 17,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.6847,
+        0.8092
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6303,
+        "title_description": 0.6883,
+        "description_only": 0.713,
+        "with_company_profile": 0.7563
+      }
+    },
+    "svm_class_weight": {
+      "name": "Linear SVM (class weight)",
+      "family": "svm",
+      "best_params": {
+        "clf__C": 1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.7438,
+      "cv_f1_std": 0.0441,
+      "refit_seconds": 2.66,
+      "search_seconds": 24.54,
+      "threshold": 0.4292,
+      "oof_f1": 0.7484,
+      "oof_pr_auc": 0.7977,
+      "test_metrics": {
+        "brier": 0.0166,
+        "log_loss": 0.0683,
+        "r2_probability": 0.6028,
+        "balanced_accuracy": 0.8217,
+        "specificity": 0.9963,
+        "f2_fraud": 0.6843,
+        "mcc": 0.7494,
+        "cohen_kappa": 0.7393,
+        "accuracy": 0.981,
+        "precision_fraud": 0.8889,
+        "recall_fraud": 0.6471,
+        "f1_fraud": 0.7489,
+        "precision_macro": 0.9365,
+        "recall_macro": 0.8217,
+        "f1_macro": 0.8695,
+        "roc_auc": 0.9592,
+        "pr_auc": 0.7929,
+        "confusion_matrix": {
+          "tn": 2965,
+          "fp": 11,
+          "fn": 48,
+          "tp": 88
+        }
+      },
+      "f1_95_interval": [
+        0.681,
+        0.8097
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6275,
+        "title_description": 0.71,
+        "description_only": 0.6937,
+        "with_company_profile": 0.7446
+      }
+    },
+    "svm_smote": {
+      "name": "Linear SVM (SMOTE)",
+      "family": "svm",
+      "best_params": {
+        "clf__C": 1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.7485,
+      "cv_f1_std": 0.0369,
+      "refit_seconds": 2.73,
+      "search_seconds": 29.31,
+      "threshold": 0.4096,
+      "oof_f1": 0.7536,
+      "oof_pr_auc": 0.8022,
+      "test_metrics": {
+        "brier": 0.01652,
+        "log_loss": 0.0684,
+        "r2_probability": 0.6046,
+        "balanced_accuracy": 0.8287,
+        "specificity": 0.9956,
+        "f2_fraud": 0.6955,
+        "mcc": 0.7512,
+        "cohen_kappa": 0.7435,
+        "accuracy": 0.981,
+        "precision_fraud": 0.8738,
+        "recall_fraud": 0.6618,
+        "f1_fraud": 0.7531,
+        "precision_macro": 0.9292,
+        "recall_macro": 0.8287,
+        "f1_macro": 0.8716,
+        "roc_auc": 0.958,
+        "pr_auc": 0.7927,
+        "confusion_matrix": {
+          "tn": 2963,
+          "fp": 13,
+          "fn": 46,
+          "tp": 90
+        }
+      },
+      "f1_95_interval": [
+        0.6833,
+        0.8111
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6369,
+        "title_description": 0.7173,
+        "description_only": 0.708,
+        "with_company_profile": 0.7586
+      }
+    },
+    "sgd": {
+      "name": "SGD Classifier (modified Huber)",
+      "family": "sgd",
+      "best_params": {
+        "clf__alpha": 0.0001,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.7423,
+      "cv_f1_std": 0.0528,
+      "refit_seconds": 2.54,
+      "search_seconds": 17.55,
+      "threshold": 0.218,
+      "oof_f1": 0.7462,
+      "oof_pr_auc": 0.778,
+      "test_metrics": {
+        "brier": 0.01945,
+        "log_loss": 0.0821,
+        "r2_probability": 0.5346,
+        "balanced_accuracy": 0.8354,
+        "specificity": 0.9943,
+        "f2_fraud": 0.7044,
+        "mcc": 0.7459,
+        "cohen_kappa": 0.7409,
+        "accuracy": 0.9804,
+        "precision_fraud": 0.844,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.751,
+        "precision_macro": 0.9147,
+        "recall_macro": 0.8354,
+        "f1_macro": 0.8704,
+        "roc_auc": 0.9485,
+        "pr_auc": 0.7909,
+        "confusion_matrix": {
+          "tn": 2959,
+          "fp": 17,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.6836,
+        0.808
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.638,
+        "title_description": 0.6911,
+        "description_only": 0.6897,
+        "with_company_profile": 0.7595
+      }
+    },
+    "rf_class_weight": {
+      "name": "Random Forest (class weight)",
+      "family": "rf",
+      "best_params": {
+        "clf__max_depth": 100,
+        "clf__min_samples_leaf": 2,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.4866,
+      "cv_f1_std": 0.0919,
+      "refit_seconds": 4.31,
+      "search_seconds": 25.66,
+      "threshold": 0.3711,
+      "oof_f1": 0.6125,
+      "oof_pr_auc": 0.659,
+      "test_metrics": {
+        "brier": 0.02088,
+        "log_loss": 0.0835,
+        "r2_probability": 0.5004,
+        "balanced_accuracy": 0.7797,
+        "specificity": 0.9933,
+        "f2_fraud": 0.6006,
+        "mcc": 0.6581,
+        "cohen_kappa": 0.6481,
+        "accuracy": 0.9746,
+        "precision_fraud": 0.7938,
+        "recall_fraud": 0.5662,
+        "f1_fraud": 0.6609,
+        "precision_macro": 0.8871,
+        "recall_macro": 0.7797,
+        "f1_macro": 0.8239,
+        "roc_auc": 0.9436,
+        "pr_auc": 0.7126,
+        "confusion_matrix": {
+          "tn": 2956,
+          "fp": 20,
+          "fn": 59,
+          "tp": 77
+        }
+      },
+      "f1_95_interval": [
+        0.5812,
+        0.7236
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.4967,
+        "title_description": 0.507,
+        "description_only": 0.473,
+        "with_company_profile": 0.6351
+      }
+    },
+    "rf_smote": {
+      "name": "Random Forest (SMOTE)",
+      "family": "rf",
+      "best_params": {
+        "clf__max_depth": 100,
+        "clf__min_samples_leaf": 1,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.5598,
+      "cv_f1_std": 0.0869,
+      "refit_seconds": 12.28,
+      "search_seconds": 62.83,
+      "threshold": 0.2978,
+      "oof_f1": 0.6774,
+      "oof_pr_auc": 0.7188,
+      "test_metrics": {
+        "brier": 0.02035,
+        "log_loss": 0.0863,
+        "r2_probability": 0.513,
+        "balanced_accuracy": 0.7922,
+        "specificity": 0.9889,
+        "f2_fraud": 0.6155,
+        "mcc": 0.6361,
+        "cohen_kappa": 0.6334,
+        "accuracy": 0.9717,
+        "precision_fraud": 0.7105,
+        "recall_fraud": 0.5956,
+        "f1_fraud": 0.648,
+        "precision_macro": 0.8461,
+        "recall_macro": 0.7922,
+        "f1_macro": 0.8166,
+        "roc_auc": 0.9274,
+        "pr_auc": 0.7114,
+        "confusion_matrix": {
+          "tn": 2943,
+          "fp": 33,
+          "fn": 55,
+          "tp": 81
+        }
+      },
+      "f1_95_interval": [
+        0.5714,
+        0.7148
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.4941,
+        "title_description": 0.633,
+        "description_only": 0.6009,
+        "with_company_profile": 0.6226
+      }
+    },
+    "extra_trees": {
+      "name": "Extra Trees (class weight)",
+      "family": "trees",
+      "best_params": {
+        "clf__max_depth": 100,
+        "clf__min_samples_leaf": 2,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.6033,
+      "cv_f1_std": 0.076,
+      "refit_seconds": 3.76,
+      "search_seconds": 26.95,
+      "threshold": 0.3125,
+      "oof_f1": 0.6547,
+      "oof_pr_auc": 0.7074,
+      "test_metrics": {
+        "brier": 0.01789,
+        "log_loss": 0.0726,
+        "r2_probability": 0.572,
+        "balanced_accuracy": 0.8163,
+        "specificity": 0.9929,
+        "f2_fraud": 0.6672,
+        "mcc": 0.7066,
+        "cohen_kappa": 0.7016,
+        "accuracy": 0.9775,
+        "precision_fraud": 0.8056,
+        "recall_fraud": 0.6397,
+        "f1_fraud": 0.7131,
+        "precision_macro": 0.8946,
+        "recall_macro": 0.8163,
+        "f1_macro": 0.8507,
+        "roc_auc": 0.9542,
+        "pr_auc": 0.7744,
+        "confusion_matrix": {
+          "tn": 2955,
+          "fp": 21,
+          "fn": 49,
+          "tp": 87
+        }
+      },
+      "f1_95_interval": [
+        0.6435,
+        0.7759
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.5802,
+        "title_description": 0.5754,
+        "description_only": 0.5498,
+        "with_company_profile": 0.7018
+      }
+    },
+    "decision_tree": {
+      "name": "Decision Tree (class weight)",
+      "family": "tree",
+      "best_params": {
+        "clf__max_depth": null,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.4311,
+      "cv_f1_std": 0.0359,
+      "refit_seconds": 2.42,
+      "search_seconds": 11.37,
+      "threshold": 0.3934,
+      "oof_f1": 0.4327,
+      "oof_pr_auc": 0.2119,
+      "test_metrics": {
+        "brier": 0.03324,
+        "log_loss": 0.1347,
+        "r2_probability": 0.2045,
+        "balanced_accuracy": 0.7583,
+        "specificity": 0.9651,
+        "f2_fraud": 0.5187,
+        "mcc": 0.4535,
+        "cohen_kappa": 0.4488,
+        "accuracy": 0.947,
+        "precision_fraud": 0.419,
+        "recall_fraud": 0.5515,
+        "f1_fraud": 0.4762,
+        "precision_macro": 0.6991,
+        "recall_macro": 0.7583,
+        "f1_macro": 0.7241,
+        "roc_auc": 0.7583,
+        "pr_auc": 0.2507,
+        "confusion_matrix": {
+          "tn": 2872,
+          "fp": 104,
+          "fn": 61,
+          "tp": 75
+        }
+      },
+      "f1_95_interval": [
+        0.3999,
+        0.5422
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.3419,
+        "title_description": 0.359,
+        "description_only": 0.3325,
+        "with_company_profile": 0.4537
+      }
+    },
+    "knn": {
+      "name": "k-Nearest Neighbours (cosine)",
+      "family": "knn",
+      "best_params": {
+        "clf__n_neighbors": 3,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.7213,
+      "cv_f1_std": 0.0537,
+      "refit_seconds": 0.56,
+      "search_seconds": 10.81,
+      "threshold": 0.2674,
+      "oof_f1": 0.7326,
+      "oof_pr_auc": 0.725,
+      "test_metrics": {
+        "brier": 0.01849,
+        "log_loss": 0.0809,
+        "r2_probability": 0.5576,
+        "balanced_accuracy": 0.8335,
+        "specificity": 0.9906,
+        "f2_fraud": 0.6928,
+        "mcc": 0.7082,
+        "cohen_kappa": 0.7067,
+        "accuracy": 0.9769,
+        "precision_fraud": 0.7667,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.7188,
+        "precision_macro": 0.876,
+        "recall_macro": 0.8335,
+        "f1_macro": 0.8533,
+        "roc_auc": 0.8896,
+        "pr_auc": 0.7264,
+        "confusion_matrix": {
+          "tn": 2948,
+          "fp": 28,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.6525,
+        0.7809
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6067,
+        "title_description": 0.7137,
+        "description_only": 0.7092,
+        "with_company_profile": 0.7344
+      }
+    },
+    "svd_boosting": {
+      "name": "Gradient Boosting (on SVD features)",
+      "family": "boosting",
+      "best_params": {
+        "clf__learning_rate": 0.1,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.6241,
+      "cv_f1_std": 0.06,
+      "refit_seconds": 4.07,
+      "search_seconds": 26.87,
+      "threshold": 0.3846,
+      "oof_f1": 0.6465,
+      "oof_pr_auc": 0.6865,
+      "test_metrics": {
+        "brier": 0.02078,
+        "log_loss": 0.0883,
+        "r2_probability": 0.5027,
+        "balanced_accuracy": 0.7969,
+        "specificity": 0.9909,
+        "f2_fraud": 0.6279,
+        "mcc": 0.6604,
+        "cohen_kappa": 0.656,
+        "accuracy": 0.974,
+        "precision_fraud": 0.7523,
+        "recall_fraud": 0.6029,
+        "f1_fraud": 0.6694,
+        "precision_macro": 0.8672,
+        "recall_macro": 0.7969,
+        "f1_macro": 0.8279,
+        "roc_auc": 0.921,
+        "pr_auc": 0.7061,
+        "confusion_matrix": {
+          "tn": 2949,
+          "fp": 27,
+          "fn": 54,
+          "tp": 82
+        }
+      },
+      "f1_95_interval": [
+        0.5984,
+        0.7356
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.5244,
+        "title_description": 0.5932,
+        "description_only": 0.5877,
+        "with_company_profile": 0.6667
+      }
+    },
+    "svd_mlp": {
+      "name": "Neural Network (MLP on SVD, SMOTE)",
+      "family": "mlp",
+      "best_params": {
+        "clf__alpha": 0.0001,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "cv_f1": 0.6616,
+      "cv_f1_std": 0.0443,
+      "refit_seconds": 5.45,
+      "search_seconds": 35.26,
+      "threshold": 0.3663,
+      "oof_f1": 0.6841,
+      "oof_pr_auc": 0.7083,
+      "test_metrics": {
+        "brier": 0.01912,
+        "log_loss": 0.0796,
+        "r2_probability": 0.5425,
+        "balanced_accuracy": 0.8125,
+        "specificity": 0.9926,
+        "f2_fraud": 0.6595,
+        "mcc": 0.698,
+        "cohen_kappa": 0.693,
+        "accuracy": 0.9769,
+        "precision_fraud": 0.7963,
+        "recall_fraud": 0.6324,
+        "f1_fraud": 0.7049,
+        "precision_macro": 0.8898,
+        "recall_macro": 0.8125,
+        "f1_macro": 0.8464,
+        "roc_auc": 0.9459,
+        "pr_auc": 0.7473,
+        "confusion_matrix": {
+          "tn": 2954,
+          "fp": 22,
+          "fn": 50,
+          "tp": 86
+        }
+      },
+      "f1_95_interval": [
+        0.6355,
+        0.7634
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.5783,
+        "title_description": 0.6215,
+        "description_only": 0.6265,
+        "with_company_profile": 0.7149
+      }
+    },
+    "voting": {
+      "name": "Voting Ensemble (LR + CNB + SGD)",
+      "family": "ensemble",
+      "best_params": {
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.734,
+      "cv_f1_std": 0.0385,
+      "refit_seconds": 2.7,
+      "search_seconds": 7.91,
+      "threshold": 0.3577,
+      "oof_f1": 0.7495,
+      "oof_pr_auc": 0.7986,
+      "test_metrics": {
+        "brier": 0.01619,
+        "log_loss": 0.0684,
+        "r2_probability": 0.6127,
+        "balanced_accuracy": 0.8324,
+        "specificity": 0.9956,
+        "f2_fraud": 0.7022,
+        "mcc": 0.7561,
+        "cohen_kappa": 0.7488,
+        "accuracy": 0.9814,
+        "precision_fraud": 0.875,
+        "recall_fraud": 0.6691,
+        "f1_fraud": 0.7583,
+        "precision_macro": 0.93,
+        "recall_macro": 0.8324,
+        "f1_macro": 0.8743,
+        "roc_auc": 0.9595,
+        "pr_auc": 0.7969,
+        "confusion_matrix": {
+          "tn": 2963,
+          "fp": 13,
+          "fn": 45,
+          "tp": 91
+        }
+      },
+      "f1_95_interval": [
+        0.6917,
+        0.8145
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.6375,
+        "title_description": 0.7257,
+        "description_only": 0.7257,
+        "with_company_profile": 0.7607
+      }
+    },
+    "stacking": {
+      "name": "Stacking Ensemble (LR + CNB + SVM)",
+      "family": "ensemble",
+      "best_params": {
+        "tfidf__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "cv_f1": 0.5403,
+      "cv_f1_std": 0.0174,
+      "refit_seconds": 4.66,
+      "search_seconds": 14.5,
+      "threshold": 0.4227,
+      "oof_f1": 0.7393,
+      "oof_pr_auc": 0.7942,
+      "test_metrics": {
+        "brier": 0.01613,
+        "log_loss": 0.0674,
+        "r2_probability": 0.6139,
+        "balanced_accuracy": 0.8362,
+        "specificity": 0.996,
+        "f2_fraud": 0.7099,
+        "mcc": 0.7649,
+        "cohen_kappa": 0.7575,
+        "accuracy": 0.982,
+        "precision_fraud": 0.8846,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.7667,
+        "precision_macro": 0.935,
+        "recall_macro": 0.8362,
+        "f1_macro": 0.8787,
+        "roc_auc": 0.9615,
+        "pr_auc": 0.7979,
+        "confusion_matrix": {
+          "tn": 2964,
+          "fp": 12,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.702,
+        0.824
+      ],
+      "harder_conditions": {
+        "excluding_near_duplicates": 0.65,
+        "title_description": 0.716,
+        "description_only": 0.7304,
+        "with_company_profile": 0.7692
+      }
+    }
+  },
+  "selection": {
+    "criterion": "Highest out-of-fold fraud-class F1 on the training set, with each model at its own threshold",
+    "best_by_cv": "lr_class_weight",
+    "best_by_cv_score": 0.7546,
+    "deployed": "lr_class_weight",
+    "deployed_cv_score": 0.7546
+  },
+  "deployed": {
+    "key": "lr_class_weight",
+    "name": "Logistic Regression (class weight)",
+    "calibration_method": "sigmoid",
+    "calibration_oof_brier": {
+      "isotonic": 0.01721,
+      "sigmoid": 0.01715
+    },
+    "threshold": 0.4031,
+    "threshold_source": "Maximum fraud-class F1 on out-of-fold training predictions",
+    "oof_f1_at_threshold": 0.7297,
+    "calibration_fit_seconds": 14.86,
+    "test_metrics_at_threshold": {
+      "brier": 0.01642,
+      "log_loss": 0.0679,
+      "r2_probability": 0.607,
+      "balanced_accuracy": 0.828,
+      "specificity": 0.9943,
+      "f2_fraud": 0.6912,
+      "mcc": 0.7361,
+      "cohen_kappa": 0.7304,
+      "accuracy": 0.9798,
+      "precision_fraud": 0.8411,
+      "recall_fraud": 0.6618,
+      "f1_fraud": 0.7407,
+      "precision_macro": 0.9129,
+      "recall_macro": 0.828,
+      "f1_macro": 0.8651,
+      "roc_auc": 0.9596,
+      "pr_auc": 0.7909,
+      "confusion_matrix": {
+        "tn": 2959,
+        "fp": 17,
+        "fn": 46,
+        "tp": 90
+      }
+    },
+    "test_metrics_at_0_5": {
+      "brier": 0.01642,
+      "log_loss": 0.0679,
+      "r2_probability": 0.607,
+      "balanced_accuracy": 0.8178,
+      "specificity": 0.996,
+      "f2_fraud": 0.6765,
+      "mcc": 0.7405,
+      "cohen_kappa": 0.7305,
+      "accuracy": 0.9804,
+      "precision_fraud": 0.8788,
+      "recall_fraud": 0.6397,
+      "f1_fraud": 0.7404,
+      "precision_macro": 0.9313,
+      "recall_macro": 0.8178,
+      "f1_macro": 0.8651,
+      "roc_auc": 0.9596,
+      "pr_auc": 0.7909,
+      "confusion_matrix": {
+        "tn": 2964,
+        "fp": 12,
+        "fn": 49,
+        "tp": 87
+      }
+    },
+    "f1_95_interval": [
+      0.672,
+      0.8
+    ],
+    "brier_calibrated": 0.01642,
+    "brier_uncalibrated": 0.01667
+  },
+  "extra_signals": {
+    "text": {
+      "name": "Text only",
+      "oof_f1": 0.7298,
+      "threshold": 0.3364,
+      "test_metrics": {
+        "brier": 0.01639,
+        "log_loss": 0.0678,
+        "r2_probability": 0.6079,
+        "balanced_accuracy": 0.835,
+        "specificity": 0.9936,
+        "f2_fraud": 0.7023,
+        "mcc": 0.7386,
+        "cohen_kappa": 0.7345,
+        "accuracy": 0.9798,
+        "precision_fraud": 0.8288,
+        "recall_fraud": 0.6765,
+        "f1_fraud": 0.7449,
+        "precision_macro": 0.9071,
+        "recall_macro": 0.835,
+        "f1_macro": 0.8672,
+        "roc_auc": 0.9596,
+        "pr_auc": 0.7909,
+        "confusion_matrix": {
+          "tn": 2957,
+          "fp": 19,
+          "fn": 44,
+          "tp": 92
+        }
+      },
+      "f1_95_interval": [
+        0.676,
+        0.8032
+      ]
+    },
+    "text_style": {
+      "name": "Text + writing style",
+      "oof_f1": 0.7273,
+      "threshold": 0.3383,
+      "test_metrics": {
+        "brier": 0.01625,
+        "log_loss": 0.0667,
+        "r2_probability": 0.6111,
+        "balanced_accuracy": 0.8315,
+        "specificity": 0.994,
+        "f2_fraud": 0.6968,
+        "mcc": 0.7373,
+        "cohen_kappa": 0.7325,
+        "accuracy": 0.9798,
+        "precision_fraud": 0.8349,
+        "recall_fraud": 0.6691,
+        "f1_fraud": 0.7429,
+        "precision_macro": 0.9099,
+        "recall_macro": 0.8315,
+        "f1_macro": 0.8662,
+        "roc_auc": 0.9605,
+        "pr_auc": 0.7958,
+        "confusion_matrix": {
+          "tn": 2958,
+          "fp": 18,
+          "fn": 45,
+          "tp": 91
+        }
+      },
+      "f1_95_interval": [
+        0.6765,
+        0.8
+      ]
+    },
+    "text_employer": {
+      "name": "Text + company logo + company profile",
+      "oof_f1": 0.7454,
+      "threshold": 0.3234,
+      "test_metrics": {
+        "brier": 0.01491,
+        "log_loss": 0.0601,
+        "r2_probability": 0.6432,
+        "balanced_accuracy": 0.8466,
+        "specificity": 0.9946,
+        "f2_fraud": 0.7252,
+        "mcc": 0.764,
+        "cohen_kappa": 0.7598,
+        "accuracy": 0.9817,
+        "precision_fraud": 0.8559,
+        "recall_fraud": 0.6985,
+        "f1_fraud": 0.7692,
+        "precision_macro": 0.9211,
+        "recall_macro": 0.8466,
+        "f1_macro": 0.8798,
+        "roc_auc": 0.974,
+        "pr_auc": 0.8249,
+        "confusion_matrix": {
+          "tn": 2960,
+          "fp": 16,
+          "fn": 41,
+          "tp": 95
+        }
+      },
+      "f1_95_interval": [
+        0.704,
+        0.8239
+      ]
+    },
+    "all": {
+      "name": "Text + writing style + employer",
+      "oof_f1": 0.7415,
+      "threshold": 0.4834,
+      "test_metrics": {
+        "brier": 0.01492,
+        "log_loss": 0.0604,
+        "r2_probability": 0.6431,
+        "balanced_accuracy": 0.8329,
+        "specificity": 0.9966,
+        "f2_fraud": 0.7054,
+        "mcc": 0.768,
+        "cohen_kappa": 0.759,
+        "accuracy": 0.9823,
+        "precision_fraud": 0.901,
+        "recall_fraud": 0.6691,
+        "f1_fraud": 0.7679,
+        "precision_macro": 0.943,
+        "recall_macro": 0.8329,
+        "f1_macro": 0.8794,
+        "roc_auc": 0.9731,
+        "pr_auc": 0.8234,
+        "confusion_matrix": {
+          "tn": 2966,
+          "fp": 10,
+          "fn": 45,
+          "tp": 91
+        }
+      },
+      "f1_95_interval": [
+        0.7024,
+        0.8258
+      ]
+    }
+  },
+  "robustness": {
+    "near_duplicates": {
+      "threshold_cosine": 0.9,
+      "test_rows_with_near_duplicate_in_train": 764,
+      "metrics_excluding_near_duplicates": {
+        "brier": 0.02145,
+        "log_loss": 0.0868,
+        "r2_probability": 0.4531,
+        "balanced_accuracy": 0.7571,
+        "specificity": 0.9933,
+        "f2_fraud": 0.5568,
+        "mcc": 0.6206,
+        "cohen_kappa": 0.6082,
+        "accuracy": 0.974,
+        "precision_fraud": 0.7692,
+        "recall_fraud": 0.5208,
+        "f1_fraud": 0.6211,
+        "precision_macro": 0.8745,
+        "recall_macro": 0.7571,
+        "f1_macro": 0.8038,
+        "roc_auc": 0.9365,
+        "pr_auc": 0.6612,
+        "confusion_matrix": {
+          "tn": 2237,
+          "fp": 15,
+          "fn": 46,
+          "tp": 50
+        },
+        "rows": 2348,
+        "fraud_rows": 96
+      }
+    },
+    "title_description": {
+      "brier": 0.01915,
+      "log_loss": 0.0792,
+      "r2_probability": 0.5418,
+      "balanced_accuracy": 0.8093,
+      "specificity": 0.9936,
+      "f2_fraud": 0.6559,
+      "mcc": 0.7036,
+      "cohen_kappa": 0.6969,
+      "accuracy": 0.9775,
+      "precision_fraud": 0.8173,
+      "recall_fraud": 0.625,
+      "f1_fraud": 0.7083,
+      "precision_macro": 0.9002,
+      "recall_macro": 0.8093,
+      "f1_macro": 0.8483,
+      "roc_auc": 0.9449,
+      "pr_auc": 0.7341,
+      "confusion_matrix": {
+        "tn": 2957,
+        "fp": 19,
+        "fn": 51,
+        "tp": 85
+      },
+      "rows": 3112,
+      "fraud_rows": 136
+    },
+    "description_only": {
+      "brier": 0.01928,
+      "log_loss": 0.0805,
+      "r2_probability": 0.5387,
+      "balanced_accuracy": 0.7924,
+      "specificity": 0.9966,
+      "f2_fraud": 0.6309,
+      "mcc": 0.7135,
+      "cohen_kappa": 0.6974,
+      "accuracy": 0.9788,
+      "precision_fraud": 0.8889,
+      "recall_fraud": 0.5882,
+      "f1_fraud": 0.708,
+      "precision_macro": 0.9352,
+      "recall_macro": 0.7924,
+      "f1_macro": 0.8485,
+      "roc_auc": 0.9417,
+      "pr_auc": 0.7233,
+      "confusion_matrix": {
+        "tn": 2966,
+        "fp": 10,
+        "fn": 56,
+        "tp": 80
+      },
+      "rows": 3112,
+      "fraud_rows": 136
+    },
+    "with_company_profile": {
+      "brier": 0.01577,
+      "log_loss": 0.065,
+      "r2_probability": 0.6227,
+      "balanced_accuracy": 0.8217,
+      "specificity": 0.9963,
+      "f2_fraud": 0.6843,
+      "mcc": 0.7494,
+      "cohen_kappa": 0.7393,
+      "accuracy": 0.981,
+      "precision_fraud": 0.8889,
+      "recall_fraud": 0.6471,
+      "f1_fraud": 0.7489,
+      "precision_macro": 0.9365,
+      "recall_macro": 0.8217,
+      "f1_macro": 0.8695,
+      "roc_auc": 0.9642,
+      "pr_auc": 0.8093,
+      "confusion_matrix": {
+        "tn": 2965,
+        "fp": 11,
+        "fn": 48,
+        "tp": 88
+      },
+      "rows": 3112,
+      "fraud_rows": 136
+    }
+  },
+  "environment": {
+    "python": "3.11.16",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "processor": "arm",
+    "packages": {
+      "scikit-learn": "1.7.2",
+      "imbalanced-learn": "0.14.0",
+      "pandas": "2.3.3",
+      "numpy": "2.2.6",
+      "nltk": "3.9.2",
+      "joblib": "1.5.2",
+      "matplotlib": "3.10.7"
+    },
+    "random_seed": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "tfidf_max_features": 50000
+  }
+}
